@@ -106,7 +106,6 @@
               :is-visible="item.isVisible"
               :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
-              :logo-src-dark="item.logoSrcDark"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
               :subtitle-time="item.timespan"
@@ -148,7 +147,6 @@
               :is-visible="item.isVisible"
               :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
-              :logo-src-dark="item.logoSrcDark"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
               :subtitle-time="item.timespan"
@@ -169,7 +167,6 @@
               :key="idx"
               :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
-              :logo-src-dark="item.logoSrcDark"
               :subtitle-place="item.subtitlePlace"
               :subtitle-place-url="item.subtitlePlaceUrl"
               :subtitle-time="item.subtitleTime"
@@ -183,7 +180,6 @@
               :key="idx"
               :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
-              :logo-src-dark="item.logoSrcDark"
               :subtitle-text="item.timespan"
               :title="item.title"
               :title-url="item.url"
@@ -289,15 +285,12 @@ const experienceItems: {
   isVisible?: boolean
   logoClass?: string
   logoSrc?: string
-  logoSrcDark?: string
   organization: string
   organizationUrl: string
   role: string
   timespan: string
 }[] = [
   {
-    logoSrc: '/assets/static/logos/schwarz-digits.svg',
-    logoSrcDark: '/assets/static/logos/schwarz-digits-dark.svg',
     role: t('roleCloudSoftwareEngineer'),
     organization: t('organizationSchwarzDigits'),
     organizationUrl: 'https://schwarz-digits.de/',
@@ -307,7 +300,7 @@ const experienceItems: {
     }),
   },
   {
-    logoSrc: '/assets/static/logos/vibetype.svg',
+    logoSrc: '/assets/static/logos/vibetype-icon.svg',
     role: t('roleExecutiveDirectorAndHeadOfTechnology'),
     organization: t('organizationMaevsi'),
     organizationUrl: 'https://maev.si/',
@@ -327,8 +320,7 @@ const experienceItems: {
     }),
   },
   {
-    logoClass: 'invert dark:invert-0',
-    logoSrc: '/assets/static/logos/ninjaneers.svg',
+    logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleBusinessPartnershipsRepresentative'),
     organization: t('organizationNinjaneers'),
     organizationUrl: 'https://www.ninjaneers.de/',
@@ -339,8 +331,7 @@ const experienceItems: {
   },
   {
     isVisible: false,
-    logoClass: 'invert dark:invert-0',
-    logoSrc: '/assets/static/logos/ninjaneers.svg',
+    logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleFullStackSoftwareEngineer'),
     organization: t('organizationNinjaneers'),
     organizationUrl: 'https://www.ninjaneers.de/',
@@ -351,7 +342,7 @@ const experienceItems: {
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/exist.svg',
+    logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationExist'),
     organizationUrl: 'https://www.exist.de/',
@@ -362,7 +353,7 @@ const experienceItems: {
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/exist.svg',
+    logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationHesseIdeas'),
     organizationUrl: 'https://www.exist.de/',
@@ -373,7 +364,7 @@ const experienceItems: {
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/landkreis-kassel.svg',
+    logoSrc: '/assets/static/logos/landkreis-kassel.png',
     role: t('roleFederalVolunteerService'),
     organization: t('organizationKasselCounty'),
     organizationUrl: 'https://www.landkreiskassel.de/',
@@ -387,7 +378,6 @@ const engagementItems: {
   isVisible?: boolean
   logoClass?: string
   logoSrc?: string
-  logoSrcDark?: string
   organization: string
   organizationUrl: string
   role: string
@@ -405,7 +395,7 @@ const engagementItems: {
     }),
   },
   {
-    logoSrc: '/assets/static/logos/common-grounds-forum.svg',
+    logoSrc: '/assets/static/logos/common-grounds-forum.png',
     organization: t('organizationCommonGroundsForum'),
     organizationUrl: 'https://common-grounds-forum.org/',
     role: t('rolePoliticalAdvocate'),
@@ -415,8 +405,7 @@ const engagementItems: {
     }),
   },
   {
-    logoSrc: '/assets/static/logos/kassel.svg',
-    logoSrcDark: '/assets/static/logos/kassel-dark.svg',
+    logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
     role: t('roleElectoralSupervisor'),
@@ -438,8 +427,7 @@ const engagementItems: {
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/kassel.svg',
-    logoSrcDark: '/assets/static/logos/kassel-dark.svg',
+    logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
     role: t('roleElectoralAssistant'),
@@ -452,14 +440,12 @@ const engagementItems: {
 const organizationItems: {
   logoClass?: string
   logoSrc?: string
-  logoSrcDark?: string
   title: string
   timespan: string
   url: string
 }[] = [
   {
-    logoClass: 'dark:invert',
-    logoSrc: '/assets/static/logos/ccc.svg',
+    logoSrc: '/assets/static/logos/ccc.png',
     title: t('organizationChaosComputerClub'),
     url: 'https://www.ccc.de/',
     timespan: t('timeSpan', {
@@ -485,7 +471,6 @@ const languageItems = [
 const honorsAwardsItems: {
   logoClass?: string
   logoSrc?: string
-  logoSrcDark?: string
   subtitlePlace: string
   subtitlePlaceUrl: string
   subtitleTime: string
@@ -493,8 +478,6 @@ const honorsAwardsItems: {
   titleUrl: string | undefined
 }[] = [
   {
-    logoSrc: '/assets/static/logos/unikat.svg',
-    logoSrcDark: '/assets/static/logos/unikat-dark.svg',
     title: t('honorsAwardsIdeasCompetitionTop10Project'),
     titleUrl: undefined,
     subtitlePlace: t('organizationUnikat'),
@@ -503,7 +486,8 @@ const honorsAwardsItems: {
     subtitleTime: t('time', { month: t('timeMonthOct'), year: 2020 }),
   },
   {
-    logoSrc: '/assets/static/logos/studienstiftung.jpg',
+    logoClass: 'dark:invert',
+    logoSrc: '/assets/static/logos/studienstiftung.svg',
     title: t('nominationScholarship'),
     titleUrl: undefined,
     subtitlePlace: t('studyFoundation'),
