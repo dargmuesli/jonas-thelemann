@@ -1,5 +1,24 @@
 <template>
-  <li v-if="isVisible || isExpanded">
+  <li v-if="isVisible || isExpanded" class="flex items-start gap-2">
+    <!-- Bullet slot: one line-height tall so the logo or dot aligns with the first text line. -->
+    <span class="flex h-[1.5em] shrink-0 items-center">
+      <span v-if="logoSrc" class="grid place-items-center">
+        <NuxtImg
+          alt=""
+          :class="[logoImgClass, hasLogoDark && 'dark:hidden']"
+          :nonce="nonce"
+          :src="logoSrc"
+        />
+        <NuxtImg
+          v-if="hasLogoDark"
+          alt=""
+          :class="[logoImgClass, 'hidden dark:block']"
+          :nonce="nonce"
+          :src="logoSrcDark"
+        />
+      </span>
+      <span v-else class="size-1.5 rounded-full bg-gray-500 dark:bg-gray-400" />
+    </span>
     <i18n-t
       class="text-gray-500 dark:text-gray-400"
       keypath="titleSubtitle"
@@ -39,6 +58,9 @@
 const {
   isExpanded = undefined,
   isVisible = true,
+  logoClass = undefined,
+  logoSrc = undefined,
+  logoSrcDark = undefined,
   subtitlePlace = undefined,
   subtitlePlaceUrl = undefined,
   subtitleText = undefined,
@@ -49,6 +71,11 @@ const {
 } = defineProps<{
   isExpanded?: boolean
   isVisible?: boolean
+  // extra CSS classes for the logo, e.g. invert filters for theme handling
+  logoClass?: string
+  logoSrc?: string
+  // logo variant for the dark theme, if the light theme one is not readable there
+  logoSrcDark?: string
   subtitlePlace?: string
   subtitlePlaceUrl?: string
   subtitleText?: string
@@ -57,6 +84,14 @@ const {
   title: string
   titleUrl?: string
 }>()
+
+const nonce = useNonce()
+
+const hasLogoDark = computed(() => logoSrcDark !== undefined)
+
+const logoImgClass = computed(() =>
+  [`h-4 w-auto max-w-16 shrink-0`, logoClass].filter(Boolean).join(' '),
+)
 
 const hasPlaceTime = computed(
   () => subtitlePlace !== undefined || subtitleTime !== undefined,

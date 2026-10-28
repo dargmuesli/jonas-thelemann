@@ -7,9 +7,7 @@
           v-if="!isExpanded && hiddenCount > 0"
           class="dark:from-background-dark pointer-events-none absolute right-0 bottom-0 left-0 h-16 bg-linear-to-t from-white from-0% to-transparent to-100%"
         />
-        <ul
-          class="ml-4.5 flex list-disc flex-col gap-1 marker:text-gray-500 dark:marker:text-gray-400"
-        >
+        <ul class="flex flex-col gap-1">
           <slot :is-expanded />
         </ul>
       </div>
