@@ -20,9 +20,9 @@ testVisualRegression(PAGE_PATH)
 
 vioTest.describe('internationalization', () => {
   const textEnglish =
-    'Director @maevsi · Ecosystem @Nuxt · M.Sc. Computer Science'
+    'Director @maevsi · Software Engineer @SchwarzDigits · Ecosystem @Nuxt · M.Sc. Computer Science'
   const textGerman =
-    'Geschäftsführer @maevsi · Ökosystem @Nuxt · M.Sc. Informatik'
+    'Geschäftsführer @maevsi · Software-Entwickler @SchwarzDigits · Ökosystem @Nuxt · M.Sc. Informatik'
 
   vioTest('displays English translations', async ({ defaultPage }) => {
     await defaultPage.goto('/')

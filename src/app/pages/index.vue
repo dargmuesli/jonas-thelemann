@@ -41,6 +41,11 @@
                 <span>{{ t('organizationMaevsi') }}</span>
               </a>
             </template>
+            <template #schwarzDigits>
+              <a href="https://schwarz-digits.de/">
+                {{ t('organizationSchwarzDigitsHandle') }}
+              </a>
+            </template>
             <template #nuxt>
               <a href="https://nuxt.com/">{{ t('organizationNuxt') }}</a>
             </template>
@@ -480,6 +485,7 @@ onMounted(() => indicateLoadingDone())
 useHeadDefault({
   description: t('descriptionShort', {
     maevsi: t('organizationMaevsi'),
+    schwarzDigits: t('organizationSchwarzDigitsHandle'),
     nuxt: t('organizationNuxt'),
   }),
   title: siteConfig.name,
@@ -504,7 +510,7 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: Geschäftsführer {'@'}{maevsi} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
+  descriptionShort: Geschäftsführer {'@'}{maevsi} · Software-Entwickler {'@'}{schwarzDigits} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
   education: Ausbildung
   educationGoal: Master der Software-Entwicklung
   educationTime: 2021 – 2024
@@ -531,6 +537,7 @@ de:
   organizationNinjaneers: Ninjaneers
   organizationNuxt: Nuxt
   organizationSchwarzDigits: Schwarz Digits
+  organizationSchwarzDigitsHandle: SchwarzDigits
   organizations: Mitgliedschaften
   organizationUnikat: UNIKAT
   organizationUniversityKassel: Universität Kassel
@@ -580,7 +587,7 @@ en:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Contact form
-  descriptionShort: Director {'@'}{maevsi} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
+  descriptionShort: Director {'@'}{maevsi} · Software Engineer {'@'}{schwarzDigits} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
   education: Education
   educationGoal: Master's degree Software Engineering
   educationTime: 2021 – 2024
@@ -607,6 +614,7 @@ en:
   organizationNinjaneers: Ninjaneers
   organizationNuxt: Nuxt
   organizationSchwarzDigits: Schwarz Digits
+  organizationSchwarzDigitsHandle: SchwarzDigits
   organizations: Memberships
   organizationUnikat: UNIKAT
   organizationUniversityKassel: University of Kassel
