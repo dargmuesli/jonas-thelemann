@@ -191,7 +191,7 @@
                 >
                   <NuxtImg
                     :alt="project.altText"
-                    class="h-12 w-auto"
+                    :class="project.logoClass"
                     :height="project.height"
                     :nonce="nonce"
                     :src="project.logoSrc"
@@ -439,22 +439,26 @@ const projectItems = [
     url: 'https://maev.si/',
     logoSrc: '/assets/static/logos/vibetype.svg',
     altText: "Vibetype's logo",
+    logoClass: 'h-12 w-auto',
     width: 547,
     height: 180,
   },
   {
-    name: 'nearbuy',
-    url: 'https://nearbuy-food.de/',
-    logoSrc: '/assets/static/logos/nearbuy.svg',
-    altText: "nearbuy's logo",
-    width: 1734,
-    height: 734,
+    name: 'stackit',
+    url: 'https://stackit.de',
+    logoSrc: '/assets/static/logos/stackit.svg',
+    altText: "stackit's logo",
+    // smaller than the other logos and monochrome, so invert it in dark mode to stay visible
+    logoClass: 'h-9 w-auto dark:invert',
+    width: 125.21,
+    height: 20.65,
   },
   {
     name: 'cReal',
     url: 'https://creal.jonas-thelemann.de/',
     logoSrc: '/assets/static/logos/creal.svg',
     altText: "cReal's logo",
+    logoClass: 'h-12 w-auto',
     width: 1330,
     height: 1330,
   },
@@ -463,6 +467,7 @@ const projectItems = [
     url: 'https://trapparty.jonas-thelemann.de/',
     logoSrc: '/assets/static/logos/trapparty.svg',
     altText: "TrapParty's logo",
+    logoClass: 'h-12 w-auto',
     width: 1308,
     height: 1308,
   },
