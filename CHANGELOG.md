@@ -1,3 +1,9 @@
+## [7.1.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.1.1...7.1.2) (2026-12-01)
+
+### Bug Fixes
+
+* schedule release ([b955c47](https://github.com/dargmuesli/jonas-thelemann/commit/b955c477303119bb5637c0fe1497aa320919f319))
+
 ## [7.1.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.1.0...7.1.1) (2026-11-24)
 
 ### Bug Fixes
