@@ -508,7 +508,7 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: Geschäftsführer {'@'}{maevsi} · Software-Entwickler {'@'}{schwarzDigits} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
+  descriptionShort: Geschäftsführer {'@'}{maevsi} · Cloud Engineer {'@'}{schwarzDigits} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
   education: Ausbildung
   educationGoal: Master der Software-Entwicklung
   educationTime: 2021 – 2024
@@ -585,7 +585,7 @@ en:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Contact form
-  descriptionShort: Director {'@'}{maevsi} · Software Engineer {'@'}{schwarzDigits} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
+  descriptionShort: Director {'@'}{maevsi} · Cloud Engineer {'@'}{schwarzDigits} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
   education: Education
   educationGoal: Master's degree Software Engineering
   educationTime: 2021 – 2024
