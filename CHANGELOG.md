@@ -1,3 +1,9 @@
+## [7.2.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.1.2...7.2.0) (2026-12-03)
+
+### Features
+
+* **portfolio:** replace nearbuy project with stackit ([#658](https://github.com/dargmuesli/jonas-thelemann/issues/658)) ([6fc44e8](https://github.com/dargmuesli/jonas-thelemann/commit/6fc44e879d867188be24c882cdfb31762f593f99))
+
 ## [7.1.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.1.1...7.1.2) (2026-12-01)
 
 ### Bug Fixes
