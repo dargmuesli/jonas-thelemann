@@ -41,6 +41,11 @@
                 <span>{{ t('organizationMaevsi') }}</span>
               </a>
             </template>
+            <template #schwarzDigits>
+              <a href="https://schwarz-digits.de/">
+                {{ t('organizationSchwarzDigitsHandle') }}
+              </a>
+            </template>
             <template #nuxt>
               <a href="https://nuxt.com/">{{ t('organizationNuxt') }}</a>
             </template>
@@ -192,6 +197,7 @@
                   <NuxtImg
                     :alt="project.altText"
                     class="h-12 w-auto"
+                    :class="project.logoClass"
                     :height="project.height"
                     :nonce="nonce"
                     :src="project.logoSrc"
@@ -443,12 +449,14 @@ const projectItems = [
     height: 180,
   },
   {
-    name: 'nearbuy',
-    url: 'https://nearbuy-food.de/',
-    logoSrc: '/assets/static/logos/nearbuy.svg',
-    altText: "nearbuy's logo",
-    width: 1734,
-    height: 734,
+    name: 'stackit',
+    url: 'https://stackit.de/',
+    logoSrc: '/assets/static/logos/stackit.svg',
+    altText: "stackit's logo",
+    // monochrome dark, so invert it in dark mode to stay visible
+    logoClass: 'dark:invert',
+    width: 142.91,
+    height: 31.65,
   },
   {
     name: 'cReal',
@@ -475,6 +483,7 @@ onMounted(() => indicateLoadingDone())
 useHeadDefault({
   description: t('descriptionShort', {
     maevsi: t('organizationMaevsi'),
+    schwarzDigits: t('organizationSchwarzDigitsHandle'),
     nuxt: t('organizationNuxt'),
   }),
   title: siteConfig.name,
@@ -499,7 +508,7 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: Geschäftsführer {'@'}{maevsi} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
+  descriptionShort: Geschäftsführer {'@'}{maevsi} · Cloud Engineer {'@'}{schwarzDigits} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
   education: Ausbildung
   educationGoal: Master der Software-Entwicklung
   educationTime: 2021 – 2024
@@ -526,6 +535,7 @@ de:
   organizationNinjaneers: Ninjaneers
   organizationNuxt: Nuxt
   organizationSchwarzDigits: Schwarz Digits
+  organizationSchwarzDigitsHandle: SchwarzDigits
   organizations: Mitgliedschaften
   organizationUnikat: UNIKAT
   organizationUniversityKassel: Universität Kassel
@@ -575,7 +585,7 @@ en:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Contact form
-  descriptionShort: Director {'@'}{maevsi} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
+  descriptionShort: Director {'@'}{maevsi} · Cloud Engineer {'@'}{schwarzDigits} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
   education: Education
   educationGoal: Master's degree Software Engineering
   educationTime: 2021 – 2024
@@ -602,6 +612,7 @@ en:
   organizationNinjaneers: Ninjaneers
   organizationNuxt: Nuxt
   organizationSchwarzDigits: Schwarz Digits
+  organizationSchwarzDigitsHandle: SchwarzDigits
   organizations: Memberships
   organizationUnikat: UNIKAT
   organizationUniversityKassel: University of Kassel
