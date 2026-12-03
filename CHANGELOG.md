@@ -1,3 +1,9 @@
+## [7.2.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.2.0...7.2.1) (2026-12-03)
+
+### Bug Fixes
+
+* **i18n:** keep related words together with non-breaking spaces ([#659](https://github.com/dargmuesli/jonas-thelemann/issues/659)) ([b0b0963](https://github.com/dargmuesli/jonas-thelemann/commit/b0b0963830ac8f1e50c2687fd3ddcb7a3cfccc08))
+
 ## [7.2.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.1.2...7.2.0) (2026-12-03)
 
 ### Features
