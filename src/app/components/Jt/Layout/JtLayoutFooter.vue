@@ -35,11 +35,11 @@ const year = computed(() =>
 
 <i18n lang="yaml">
 de:
-  copyright: © {year} Jonas Thelemann. Alle Rechte vorbehalten.
+  copyright: "©\u00A0{year} Jonas Thelemann. Alle Rechte vorbehalten."
   legalNotice: Impressum
   privacyPolicy: Datenschutzerklärung
 en:
-  copyright: © {year} Jonas Thelemann. All rights reserved.
+  copyright: "©\u00A0{year} Jonas Thelemann. All rights reserved."
   legalNotice: Legal notice
   privacyPolicy: Privacy policy
 </i18n>

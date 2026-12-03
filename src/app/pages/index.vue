@@ -499,10 +499,10 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: Geschäftsführer {'@'}{maevsi} · Ökosystem {'@'}{nuxt} · M.Sc. Informatik
+  descriptionShort: "Geschäftsführer {'@'}{maevsi}\u00A0· Ökosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Informatik"
   education: Ausbildung
   educationGoal: Master der Software-Entwicklung
-  educationTime: 2021 – 2024
+  educationTime: "2021\u00A0– 2024"
   engagement: Ehrenamt
   experience: Berufserfahrung
   foundingScholar: Gründungs-Stipendiant
@@ -533,7 +533,7 @@ de:
   proficiencyNative: muttersprachliches Niveau
   proficiencyProfessional: professionelles Arbeitsniveau
   projects: Projekte
-  projectsMore: und {repoCount} Beiträge…
+  projectsMore: "und {repoCount}\u00A0Beiträge…"
   roleBoardMember: Vorstandsmitglied
   roleBusinessPartnershipsRepresentative: Repräsentant für Geschäftspartnerschaften
   roleCloudSoftwareEngineer: Cloud Software-Entwickler
@@ -546,7 +546,7 @@ de:
   rolePoliticalAdvocate: Interessenvertreter der politischen Jugend
   roleUniversityGroupSpokesperson: Sprecher der Universitätsgruppe
   studyFoundation: Studienstiftung des deutschen Volkes
-  time: '{month} {year}'
+  time: "{month}\u00A0{year}"
   timeMonthAug: Aug
   timeMonthDec: Dez
   timeMonthJan: Jan
@@ -556,8 +556,8 @@ de:
   timeMonthNov: Nov
   timeMonthOct: Okt
   timeMonthSep: Sep
-  timeSpan: '{from} – {to}'
-  titleSubtitle: '{title} · {subtitle}'
+  timeSpan: "{from}\u00A0– {to}"
+  titleSubtitle: "{title}\u00A0· {subtitle}"
 en:
   about: '{aboutMarkSoftwareTemplate} somewhere between frontend, backend and devops.{br}{aboutMarkDjTemplate}, occasionally rapping double times.{br}{aboutAttraction}'
   aboutAttraction: Attracted to things he doesn't understand. Bored when videos play at speeds of less than 2x.
@@ -575,10 +575,10 @@ en:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Contact form
-  descriptionShort: Director {'@'}{maevsi} · Ecosystem {'@'}{nuxt} · M.Sc. Computer Science
+  descriptionShort: "Director {'@'}{maevsi}\u00A0· Ecosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Computer Science"
   education: Education
   educationGoal: Master's degree Software Engineering
-  educationTime: 2021 – 2024
+  educationTime: "2021\u00A0– 2024"
   engagement: Civic Engagement
   experience: Professional Experience
   foundingScholar: Founding Scholar
@@ -609,7 +609,7 @@ en:
   proficiencyNative: native proficiency
   proficiencyProfessional: professional working proficiency
   projects: Projects
-  projectsMore: and {repoCount} contributions…
+  projectsMore: "and {repoCount}\u00A0contributions…"
   roleBoardMember: Board Member
   roleBusinessPartnershipsRepresentative: Business Partnerships Representative
   roleCloudSoftwareEngineer: Cloud Software Engineer
@@ -622,7 +622,7 @@ en:
   rolePoliticalAdvocate: Political Youth Advocate
   roleUniversityGroupSpokesperson: University Group Spokesperson
   studyFoundation: Study Foundation of the German People
-  time: '{month} {year}'
+  time: "{month}\u00A0{year}"
   timeMonthAug: Aug
   timeMonthDec: Dec
   timeMonthJan: Jan
@@ -632,6 +632,6 @@ en:
   timeMonthNov: Nov
   timeMonthOct: Oct
   timeMonthSep: Sep
-  timeSpan: '{from} – {to}'
-  titleSubtitle: '{title} · {subtitle}'
+  timeSpan: "{from}\u00A0– {to}"
+  titleSubtitle: "{title}\u00A0· {subtitle}"
 </i18n>

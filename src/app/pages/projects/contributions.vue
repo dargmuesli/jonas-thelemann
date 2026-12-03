@@ -300,13 +300,13 @@ useHeadDefault({
 de:
   allIntro: Nach Gewicht des Beitrags sortiert, nicht nach Bekanntheit des Projekts.
   allTitle: Alle Beiträge
-  description: Beiträge zu {total} öffentlichen Softwareprojekten.
+  description: "Beiträge zu {total}\u00A0öffentlichen Softwareprojekten."
   noRepositoriesFound: Keine Repositories gefunden.
   openSourceContributions: Öffentlichen Softwareprojekten
   openSourceContributionsName: 'Jonas Thelemann wirkte mit an {total}'
   search: Repositories durchsuchen...
-  showAll: 'Alle anzeigen ({count} weitere)'
-  showingRepositories: 'Zeige {count} von {total} Repositories'
+  showAll: "Alle anzeigen ({count}\u00A0weitere)"
+  showingRepositories: "Zeige {count} von {total}\u00A0Repositories"
   signatureCookieControlBody: Ein umfangreich konfigurierbarer Cookie-Banner für Nuxt. Ich habe die Betreuung übernommen und kümmere mich um Releases, Issues und Reviews.
   signatureCookieControlTitle: Maintainer von nuxt-cookie-control
   signatureCrystalBody: Crystal erzeugt GraphQL-APIs aus PostgreSQL-Schemas. Ich habe das tsvector-Plugin beigetragen, das PostgreSQLs Volltextsuche über die generierte API verfügbar macht, sowie einen Fix für die Erkennung fehlender Indizes.
@@ -327,17 +327,17 @@ de:
   sortByOwner: Nach Besitzer, dann Repository sortieren
   sortByRecent: Nach Aktualität sortieren
   sortByStars: Nach Sternen sortieren
-  summary: '{signature} ausgewählte Beiträge, gemergte Arbeit in {major} Projekten mit über 1.000 Sternen.'
+  summary: "{signature}\u00A0ausgewählte Beiträge, gemergte Arbeit in {major}\u00A0Projekten mit über 1.000\u00A0Sternen."
 en:
   allIntro: Ranked by the weight of the contribution, not by how well known the project is.
   allTitle: All contributions
-  description: Contributions to {total} public software projects.
+  description: "Contributions to {total}\u00A0public software projects."
   noRepositoriesFound: No repositories found.
   openSourceContributions: Public Software Projects
   openSourceContributionsName: Jonas Thelemann contributed to {total}
   search: Search repositories...
-  showAll: 'Show all ({count} more)'
-  showingRepositories: 'Showing {count} of {total} repositories'
+  showAll: "Show all ({count}\u00A0more)"
+  showingRepositories: "Showing {count} of {total}\u00A0repositories"
   signatureCookieControlBody: A highly configurable cookie banner for Nuxt. I took over its maintenance and handle its releases, issues and reviews.
   signatureCookieControlTitle: Maintainer of nuxt-cookie-control
   signatureCrystalBody: Crystal generates GraphQL APIs from PostgreSQL schemas. I contributed the tsvector plugin that exposes PostgreSQL full-text search through the generated API, plus a fix to its missing index detection.
@@ -358,5 +358,5 @@ en:
   sortByOwner: Sort by owner, then repository
   sortByRecent: Sort by recent activity
   sortByStars: Sort by stars
-  summary: '{signature} signature contributions, merged work in {major} projects with over 1,000 stars.'
+  summary: "{signature}\u00A0signature contributions, merged work in {major}\u00A0projects with over 1,000\u00A0stars."
 </i18n>
