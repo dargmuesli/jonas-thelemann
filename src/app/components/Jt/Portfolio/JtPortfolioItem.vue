@@ -69,8 +69,8 @@ const { t } = useI18n() // eslint-disable-line @typescript-eslint/no-unused-vars
 <i18n lang="yaml">
 de:
   placeTime: '{place}, {time}'
-  titleSubtitle: '{title} · {subtitle}'
+  titleSubtitle: "{title}\u00A0· {subtitle}"
 en:
   placeTime: '{place}, {time}'
-  titleSubtitle: '{title} · {subtitle}'
+  titleSubtitle: "{title}\u00A0· {subtitle}"
 </i18n>
