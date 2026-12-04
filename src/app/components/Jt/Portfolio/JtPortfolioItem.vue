@@ -1,7 +1,7 @@
 <template>
   <li v-if="isVisible || isExpanded" class="flex items-start gap-2">
     <!-- Bullet slot: one line-height tall so the icon or dot aligns with the first text line. -->
-    <span class="flex h-[1.5em] shrink-0 items-center">
+    <span class="flex h-[1.5em] w-4 shrink-0 items-center justify-center">
       <NuxtImg
         v-if="logoSrc"
         alt=""

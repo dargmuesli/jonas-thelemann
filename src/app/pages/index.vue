@@ -104,7 +104,6 @@
               :key="idx"
               :is-expanded="isExpanded"
               :is-visible="item.isVisible"
-              :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
@@ -145,7 +144,6 @@
               :key="idx"
               :is-expanded="isExpanded"
               :is-visible="item.isVisible"
-              :logo-class="item.logoClass"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
@@ -281,16 +279,9 @@ const socialLinks = [
     label: t('brandYouTube'),
   },
 ]
-const experienceItems: {
-  isVisible?: boolean
-  logoClass?: string
-  logoSrc?: string
-  organization: string
-  organizationUrl: string
-  role: string
-  timespan: string
-}[] = [
+const experienceItems = [
   {
+    logoSrc: '/assets/static/logos/schwarz-digits.svg',
     role: t('roleCloudSoftwareEngineer'),
     organization: t('organizationSchwarzDigits'),
     organizationUrl: 'https://schwarz-digits.de/',
@@ -364,7 +355,7 @@ const experienceItems: {
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/landkreis-kassel.png',
+    logoSrc: '/assets/static/logos/landkreis-kassel.svg',
     role: t('roleFederalVolunteerService'),
     organization: t('organizationKasselCounty'),
     organizationUrl: 'https://www.landkreiskassel.de/',
@@ -374,17 +365,8 @@ const experienceItems: {
     }),
   },
 ]
-const engagementItems: {
-  isVisible?: boolean
-  logoClass?: string
-  logoSrc?: string
-  organization: string
-  organizationUrl: string
-  role: string
-  timespan: string
-}[] = [
+const engagementItems = [
   {
-    logoClass: 'dark:invert',
     logoSrc: '/assets/static/logos/flipdot.svg',
     organization: t('organizationFlipdot'),
     organizationUrl: 'https://flipdot.org/',
@@ -395,7 +377,7 @@ const engagementItems: {
     }),
   },
   {
-    logoSrc: '/assets/static/logos/common-grounds-forum.png',
+    logoSrc: '/assets/static/logos/common-grounds-forum.svg',
     organization: t('organizationCommonGroundsForum'),
     organizationUrl: 'https://common-grounds-forum.org/',
     role: t('rolePoliticalAdvocate'),
@@ -437,15 +419,10 @@ const engagementItems: {
     }),
   },
 ]
-const organizationItems: {
-  logoClass?: string
-  logoSrc?: string
-  title: string
-  timespan: string
-  url: string
-}[] = [
+const organizationItems = [
   {
-    logoSrc: '/assets/static/logos/ccc.png',
+    logoClass: 'dark:invert',
+    logoSrc: '/assets/static/logos/ccc.svg',
     title: t('organizationChaosComputerClub'),
     url: 'https://www.ccc.de/',
     timespan: t('timeSpan', {
@@ -454,7 +431,6 @@ const organizationItems: {
     }),
   },
   {
-    logoClass: 'dark:invert',
     logoSrc: '/assets/static/logos/flipdot.svg',
     title: t('organizationFlipdot'),
     url: 'https://flipdot.org/',
@@ -468,16 +444,9 @@ const languageItems = [
   { title: t('languageGerman'), proficiency: t('proficiencyNative') },
   { title: t('languageEnglish'), proficiency: t('proficiencyProfessional') },
 ]
-const honorsAwardsItems: {
-  logoClass?: string
-  logoSrc?: string
-  subtitlePlace: string
-  subtitlePlaceUrl: string
-  subtitleTime: string
-  title: string
-  titleUrl: string | undefined
-}[] = [
+const honorsAwardsItems = [
   {
+    logoSrc: '/assets/static/logos/uni-kassel.svg',
     title: t('honorsAwardsIdeasCompetitionTop10Project'),
     titleUrl: undefined,
     subtitlePlace: t('organizationUnikat'),
