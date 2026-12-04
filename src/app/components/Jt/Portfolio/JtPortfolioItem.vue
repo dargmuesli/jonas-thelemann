@@ -1,5 +1,16 @@
 <template>
-  <li v-if="isVisible || isExpanded">
+  <li v-if="isVisible || isExpanded" class="flex items-start gap-2">
+    <!-- Bullet slot: one line-height tall so the icon or dot aligns with the first text line. -->
+    <span class="flex h-[1.5em] w-4 shrink-0 items-center justify-center">
+      <NuxtImg
+        v-if="logoSrc"
+        alt=""
+        :class="['size-4 object-contain', logoClass]"
+        :nonce="nonce"
+        :src="logoSrc"
+      />
+      <span v-else class="size-1.5 rounded-full bg-gray-500 dark:bg-gray-400" />
+    </span>
     <i18n-t
       class="text-gray-500 dark:text-gray-400"
       keypath="titleSubtitle"
@@ -39,6 +50,8 @@
 const {
   isExpanded = undefined,
   isVisible = true,
+  logoClass = undefined,
+  logoSrc = undefined,
   subtitlePlace = undefined,
   subtitlePlaceUrl = undefined,
   subtitleText = undefined,
@@ -49,6 +62,9 @@ const {
 } = defineProps<{
   isExpanded?: boolean
   isVisible?: boolean
+  // extra CSS classes for the logo, e.g. invert filters for theme handling
+  logoClass?: string
+  logoSrc?: string
   subtitlePlace?: string
   subtitlePlaceUrl?: string
   subtitleText?: string
@@ -57,6 +73,8 @@ const {
   title: string
   titleUrl?: string
 }>()
+
+const nonce = useNonce()
 
 const hasPlaceTime = computed(
   () => subtitlePlace !== undefined || subtitleTime !== undefined,

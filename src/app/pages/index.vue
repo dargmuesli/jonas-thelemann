@@ -104,6 +104,7 @@
               :key="idx"
               :is-expanded="isExpanded"
               :is-visible="item.isVisible"
+              :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
               :subtitle-time="item.timespan"
@@ -143,6 +144,7 @@
               :key="idx"
               :is-expanded="isExpanded"
               :is-visible="item.isVisible"
+              :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
               :subtitle-place-url="item.organizationUrl"
               :subtitle-time="item.timespan"
@@ -161,6 +163,8 @@
             <JtPortfolioItem
               v-for="(item, idx) in honorsAwardsItems"
               :key="idx"
+              :logo-class="item.logoClass"
+              :logo-src="item.logoSrc"
               :subtitle-place="item.subtitlePlace"
               :subtitle-place-url="item.subtitlePlaceUrl"
               :subtitle-time="item.subtitleTime"
@@ -172,6 +176,8 @@
             <JtPortfolioItem
               v-for="(item, idx) in organizationItems"
               :key="idx"
+              :logo-class="item.logoClass"
+              :logo-src="item.logoSrc"
               :subtitle-text="item.timespan"
               :title="item.title"
               :title-url="item.url"
@@ -275,6 +281,7 @@ const socialLinks = [
 ]
 const experienceItems = [
   {
+    logoSrc: '/assets/static/logos/schwarz-digits.svg',
     role: t('roleCloudSoftwareEngineer'),
     organization: t('organizationSchwarzDigits'),
     organizationUrl: 'https://schwarz-digits.de/',
@@ -284,6 +291,7 @@ const experienceItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/vibetype-icon.svg',
     role: t('roleExecutiveDirectorAndHeadOfTechnology'),
     organization: t('organizationMaevsi'),
     organizationUrl: 'https://maev.si/',
@@ -293,6 +301,7 @@ const experienceItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/nuxt.svg',
     role: t('roleEcosystemTeamMember'),
     organization: t('organizationNuxt'),
     organizationUrl: 'https://nuxt.com/team',
@@ -302,6 +311,7 @@ const experienceItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleBusinessPartnershipsRepresentative'),
     organization: t('organizationNinjaneers'),
     organizationUrl: 'https://www.ninjaneers.de/',
@@ -312,6 +322,7 @@ const experienceItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleFullStackSoftwareEngineer'),
     organization: t('organizationNinjaneers'),
     organizationUrl: 'https://www.ninjaneers.de/',
@@ -322,6 +333,7 @@ const experienceItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationExist'),
     organizationUrl: 'https://www.exist.de/',
@@ -332,6 +344,7 @@ const experienceItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationHesseIdeas'),
     organizationUrl: 'https://www.exist.de/',
@@ -342,6 +355,7 @@ const experienceItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/landkreis-kassel.svg',
     role: t('roleFederalVolunteerService'),
     organization: t('organizationKasselCounty'),
     organizationUrl: 'https://www.landkreiskassel.de/',
@@ -353,6 +367,7 @@ const experienceItems = [
 ]
 const engagementItems = [
   {
+    logoSrc: '/assets/static/logos/flipdot.svg',
     organization: t('organizationFlipdot'),
     organizationUrl: 'https://flipdot.org/',
     role: t('roleBoardMember'),
@@ -362,6 +377,7 @@ const engagementItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/common-grounds-forum.svg',
     organization: t('organizationCommonGroundsForum'),
     organizationUrl: 'https://common-grounds-forum.org/',
     role: t('rolePoliticalAdvocate'),
@@ -371,6 +387,7 @@ const engagementItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
     role: t('roleElectoralSupervisor'),
@@ -381,6 +398,7 @@ const engagementItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/gi.png',
     organization: t('organizationGermanyInformaticsSociety'),
     organizationUrl: 'https://gi.de/',
     role: t('roleUniversityGroupSpokesperson'),
@@ -391,6 +409,7 @@ const engagementItems = [
   },
   {
     isVisible: false,
+    logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
     role: t('roleElectoralAssistant'),
@@ -402,6 +421,8 @@ const engagementItems = [
 ]
 const organizationItems = [
   {
+    logoClass: 'dark:invert',
+    logoSrc: '/assets/static/logos/ccc.svg',
     title: t('organizationChaosComputerClub'),
     url: 'https://www.ccc.de/',
     timespan: t('timeSpan', {
@@ -410,6 +431,7 @@ const organizationItems = [
     }),
   },
   {
+    logoSrc: '/assets/static/logos/flipdot.svg',
     title: t('organizationFlipdot'),
     url: 'https://flipdot.org/',
     timespan: t('timeSpan', {
@@ -424,6 +446,7 @@ const languageItems = [
 ]
 const honorsAwardsItems = [
   {
+    logoSrc: '/assets/static/logos/uni-kassel.svg',
     title: t('honorsAwardsIdeasCompetitionTop10Project'),
     titleUrl: undefined,
     subtitlePlace: t('organizationUnikat'),
@@ -432,6 +455,8 @@ const honorsAwardsItems = [
     subtitleTime: t('time', { month: t('timeMonthOct'), year: 2020 }),
   },
   {
+    logoClass: 'dark:invert',
+    logoSrc: '/assets/static/logos/studienstiftung.svg',
     title: t('nominationScholarship'),
     titleUrl: undefined,
     subtitlePlace: t('studyFoundation'),
