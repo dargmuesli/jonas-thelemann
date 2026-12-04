@@ -1,3 +1,9 @@
+## [7.3.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.2.1...7.3.0) (2026-12-04)
+
+### Features
+
+* **portfolio:** show organization logos as list bullets ([#661](https://github.com/dargmuesli/jonas-thelemann/issues/661)) ([3178dcd](https://github.com/dargmuesli/jonas-thelemann/commit/3178dcde2f027af1553e6a8a4ec7343d2d32a4df))
+
 ## [7.2.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.2.0...7.2.1) (2026-12-03)
 
 ### Bug Fixes
