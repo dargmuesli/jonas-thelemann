@@ -1,5 +1,6 @@
 <template>
-  <li v-if="isVisible || isExpanded" class="flex items-start gap-2">
+  <!-- v-show, not v-if: collapsed items must be in the prerendered HTML, or their logos are never generated and 404. -->
+  <li v-show="isVisible || isExpanded" class="flex items-start gap-2">
     <!-- Bullet slot: one line-height tall so the icon or dot aligns with the first text line. -->
     <span class="flex h-[1.5em] w-4 shrink-0 items-center justify-center">
       <NuxtImg
