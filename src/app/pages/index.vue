@@ -102,7 +102,9 @@
             <JtPortfolioItem
               v-for="(item, idx) in experienceItems"
               :key="idx"
+              :has-group-next="hasGroupNext(experienceItems, idx, isExpanded)"
               :is-expanded="isExpanded"
+              :is-group-continued="isGroupContinued(experienceItems, idx)"
               :is-visible="item.isVisible"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
@@ -111,29 +113,15 @@
               :title="item.role"
             />
           </JtPortfolioCollapsibleSection>
-          <section>
-            <h2 class="text-2xl">{{ t('education') }}</h2>
-            <div class="mt-2">
-              <p>{{ t('educationGoal') }}</p>
-              <i18n-t
-                class="text-gray-500 dark:text-gray-400"
-                keypath="titleSubtitle"
-                tag="span"
-              >
-                <template #title>
-                  <a
-                    class="text-text-dark dark:text-text-bright"
-                    href="https://www.uni-kassel.de/"
-                  >
-                    {{ t('organizationUniversityKassel') }}
-                  </a>
-                </template>
-                <template #subtitle>
-                  <span>{{ t('educationTime') }}</span>
-                </template>
-              </i18n-t>
-            </div>
-          </section>
+          <JtPortfolioSection :title="t('education')">
+            <JtPortfolioItem
+              logo-src="/assets/static/logos/uni-kassel.svg"
+              :subtitle-place="t('organizationUniversityKassel')"
+              subtitle-place-url="https://www.uni-kassel.de/"
+              :subtitle-time="t('educationTime')"
+              :title="t('educationGoal')"
+            />
+          </JtPortfolioSection>
           <JtPortfolioCollapsibleSection
             v-slot="{ isExpanded }"
             :items="engagementItems"
@@ -142,7 +130,9 @@
             <JtPortfolioItem
               v-for="(item, idx) in engagementItems"
               :key="idx"
+              :has-group-next="hasGroupNext(engagementItems, idx, isExpanded)"
               :is-expanded="isExpanded"
+              :is-group-continued="isGroupContinued(engagementItems, idx)"
               :is-visible="item.isVisible"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
@@ -398,17 +388,6 @@ const engagementItems = [
   },
   {
     isVisible: false,
-    logoSrc: '/assets/static/logos/gi.png',
-    organization: t('organizationGermanyInformaticsSociety'),
-    organizationUrl: 'https://gi.de/',
-    role: t('roleUniversityGroupSpokesperson'),
-    timespan: t('timeSpan', {
-      from: t('time', { month: t('timeMonthJan'), year: 2019 }),
-      to: t('time', { month: t('timeMonthDec'), year: 2025 }),
-    }),
-  },
-  {
-    isVisible: false,
     logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
@@ -416,6 +395,17 @@ const engagementItems = [
     timespan: t('timeSpan', {
       from: t('time', { month: t('timeMonthSep'), year: 2021 }),
       to: t('time', { month: t('timeMonthJan'), year: 2025 }),
+    }),
+  },
+  {
+    isVisible: false,
+    logoSrc: '/assets/static/logos/gi.png',
+    organization: t('organizationGermanyInformaticsSociety'),
+    organizationUrl: 'https://gi.de/',
+    role: t('roleUniversityGroupSpokesperson'),
+    timespan: t('timeSpan', {
+      from: t('time', { month: t('timeMonthJan'), year: 2019 }),
+      to: t('time', { month: t('timeMonthDec'), year: 2025 }),
     }),
   },
 ]
@@ -500,6 +490,23 @@ const projectItems = [
     height: 1308,
   },
 ]
+
+// consecutive items of one organization render as a timeline group
+type GroupableItem = { isVisible?: boolean; organization: string }
+const isGroupContinued = (items: GroupableItem[], idx: number) =>
+  items[idx - 1]?.organization === items[idx]?.organization
+const hasGroupNext = (
+  items: GroupableItem[],
+  idx: number,
+  isExpanded: boolean,
+) => {
+  const next = items[idx + 1]
+  return (
+    next !== undefined &&
+    next.organization === items[idx]?.organization &&
+    (next.isVisible !== false || isExpanded)
+  )
+}
 
 // lifecycle
 onMounted(() => indicateLoadingDone())
@@ -592,7 +599,6 @@ de:
   timeMonthOct: Okt
   timeMonthSep: Sep
   timeSpan: "{from}\u00A0– {to}"
-  titleSubtitle: "{title}\u00A0· {subtitle}"
 en:
   about: '{aboutMarkSoftwareTemplate} somewhere between frontend, backend and devops.{br}{aboutMarkDjTemplate}, occasionally rapping double times.{br}{aboutAttraction}'
   aboutAttraction: Attracted to things he doesn't understand. Bored when videos play at speeds of less than 2x.
@@ -669,5 +675,4 @@ en:
   timeMonthOct: Oct
   timeMonthSep: Sep
   timeSpan: "{from}\u00A0– {to}"
-  titleSubtitle: "{title}\u00A0· {subtitle}"
 </i18n>

@@ -7,7 +7,7 @@
           v-if="!isExpanded && hiddenCount > 0"
           class="dark:from-background-dark pointer-events-none absolute right-0 bottom-0 left-0 h-16 bg-linear-to-t from-white from-0% to-transparent to-100%"
         />
-        <ul class="flex flex-col gap-1">
+        <ul class="flex flex-col gap-3">
           <slot :is-expanded />
         </ul>
       </div>
