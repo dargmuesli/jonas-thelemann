@@ -1,3 +1,9 @@
+## [7.4.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.3.1...7.4.0) (2026-12-07)
+
+### Features
+
+* **portfolio:** show experience as timeline with larger logos ([#662](https://github.com/dargmuesli/jonas-thelemann/issues/662)) ([84828a3](https://github.com/dargmuesli/jonas-thelemann/commit/84828a3bafdcee9b7048ed14ca7252832d8c5a8a))
+
 ## [7.3.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.3.0...7.3.1) (2026-12-07)
 
 ### Bug Fixes
