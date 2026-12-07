@@ -60,7 +60,7 @@ jobs:
   deploy:
     needs: build
     name: Deploy
-    uses: dargmuesli/github-actions/.github/workflows/deploy-cloudflare-pages.yml@ab8e226263168a9aab8c98d6db89ce707f77497e # 5.11.0
+    uses: dargmuesli/github-actions/.github/workflows/deploy-cloudflare-pages.yml@19fcaecf15b272f880bd985a2966020b43df1475 # TODO: pin release of dargmuesli/github-actions#136
     permissions:
       contents: read
       deployments: write
@@ -70,3 +70,11 @@ jobs:
       ACCOUNT_ID: f00135e2a8cc575a4bc4817c9521fe71
       BRANCH: ${{ github.head_ref || github.ref_name }}
       PROJECT_NAME: ${{ github.event.repository.name }}
+  comment-preview:
+    needs: deploy
+    name: Comment preview
+    uses: dargmuesli/github-actions/.github/workflows/comment-preview.yml@19fcaecf15b272f880bd985a2966020b43df1475 # TODO: pin release of dargmuesli/github-actions#136
+    permissions:
+      pull-requests: write
+    with:
+      URL: ${{ needs.deploy.outputs.DEPLOYMENT_URL }}
