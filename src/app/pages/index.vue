@@ -102,7 +102,9 @@
             <JtPortfolioItem
               v-for="(item, idx) in experienceItems"
               :key="idx"
+              :has-group-next="hasGroupNext(experienceItems, idx, isExpanded)"
               :is-expanded="isExpanded"
+              :is-group-continued="isGroupContinued(experienceItems, idx)"
               :is-visible="item.isVisible"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
@@ -111,29 +113,15 @@
               :title="item.role"
             />
           </JtPortfolioCollapsibleSection>
-          <section>
-            <h2 class="text-2xl">{{ t('education') }}</h2>
-            <div class="mt-2">
-              <p>{{ t('educationGoal') }}</p>
-              <i18n-t
-                class="text-gray-500 dark:text-gray-400"
-                keypath="titleSubtitle"
-                tag="span"
-              >
-                <template #title>
-                  <a
-                    class="text-text-dark dark:text-text-bright"
-                    href="https://www.uni-kassel.de/"
-                  >
-                    {{ t('organizationUniversityKassel') }}
-                  </a>
-                </template>
-                <template #subtitle>
-                  <span>{{ t('educationTime') }}</span>
-                </template>
-              </i18n-t>
-            </div>
-          </section>
+          <JtPortfolioSection :title="t('education')">
+            <JtPortfolioItem
+              logo-src="/assets/static/logos/uni-kassel.svg"
+              :subtitle-place="t('organizationUniversityKassel')"
+              subtitle-place-url="https://www.uni-kassel.de/"
+              :subtitle-time="t('educationTime')"
+              :title="t('educationGoal')"
+            />
+          </JtPortfolioSection>
           <JtPortfolioCollapsibleSection
             v-slot="{ isExpanded }"
             :items="engagementItems"
@@ -142,7 +130,9 @@
             <JtPortfolioItem
               v-for="(item, idx) in engagementItems"
               :key="idx"
+              :has-group-next="hasGroupNext(engagementItems, idx, isExpanded)"
               :is-expanded="isExpanded"
+              :is-group-continued="isGroupContinued(engagementItems, idx)"
               :is-visible="item.isVisible"
               :logo-src="item.logoSrc"
               :subtitle-place="item.organization"
@@ -279,8 +269,17 @@ const socialLinks = [
     label: t('brandYouTube'),
   },
 ]
-const experienceItems = [
+// present positions stay visible and the closest past one shows faded above the expand button, the rest collapse
+const collapsePast = <T extends { isPresent?: boolean }>(items: T[]) => {
+  const firstPast = items.findIndex((item) => !item.isPresent)
+  return items.map((item, idx) => ({
+    ...item,
+    isVisible: firstPast === -1 || idx <= firstPast,
+  }))
+}
+const experienceItems = collapsePast([
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/schwarz-digits.svg',
     role: t('roleCloudSoftwareEngineer'),
     organization: t('organizationSchwarzDigits'),
@@ -291,6 +290,7 @@ const experienceItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/vibetype-icon.svg',
     role: t('roleExecutiveDirectorAndHeadOfTechnology'),
     organization: t('organizationMaevsi'),
@@ -301,6 +301,7 @@ const experienceItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/nuxt.svg',
     role: t('roleEcosystemTeamMember'),
     organization: t('organizationNuxt'),
@@ -321,7 +322,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleFullStackSoftwareEngineer'),
     organization: t('organizationNinjaneers'),
@@ -332,7 +332,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationExist'),
@@ -343,18 +342,16 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
-    logoSrc: '/assets/static/logos/exist.png',
+    logoSrc: '/assets/static/logos/hessen-ideen.png',
     role: t('foundingScholar'),
     organization: t('organizationHesseIdeas'),
-    organizationUrl: 'https://www.exist.de/',
+    organizationUrl: 'https://www.hessen-ideen.de/',
     timespan: t('timeSpan', {
       from: t('time', { month: t('timeMonthJan'), year: 2023 }),
       to: t('time', { month: t('timeMonthJun'), year: 2023 }),
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/landkreis-kassel.svg',
     role: t('roleFederalVolunteerService'),
     organization: t('organizationKasselCounty'),
@@ -364,9 +361,10 @@ const experienceItems = [
       to: t('time', { month: t('timeMonthAug'), year: 2017 }),
     }),
   },
-]
-const engagementItems = [
+])
+const engagementItems = collapsePast([
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/flipdot.svg',
     organization: t('organizationFlipdot'),
     organizationUrl: 'https://flipdot.org/',
@@ -377,6 +375,7 @@ const engagementItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/common-grounds-forum.svg',
     organization: t('organizationCommonGroundsForum'),
     organizationUrl: 'https://common-grounds-forum.org/',
@@ -387,6 +386,7 @@ const engagementItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
@@ -397,18 +397,6 @@ const engagementItems = [
     }),
   },
   {
-    isVisible: false,
-    logoSrc: '/assets/static/logos/gi.png',
-    organization: t('organizationGermanyInformaticsSociety'),
-    organizationUrl: 'https://gi.de/',
-    role: t('roleUniversityGroupSpokesperson'),
-    timespan: t('timeSpan', {
-      from: t('time', { month: t('timeMonthJan'), year: 2019 }),
-      to: t('time', { month: t('timeMonthDec'), year: 2025 }),
-    }),
-  },
-  {
-    isVisible: false,
     logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
@@ -418,7 +406,17 @@ const engagementItems = [
       to: t('time', { month: t('timeMonthJan'), year: 2025 }),
     }),
   },
-]
+  {
+    logoSrc: '/assets/static/logos/gi.png',
+    organization: t('organizationGermanyInformaticsSociety'),
+    organizationUrl: 'https://gi.de/',
+    role: t('roleUniversityGroupSpokesperson'),
+    timespan: t('timeSpan', {
+      from: t('time', { month: t('timeMonthJan'), year: 2019 }),
+      to: t('time', { month: t('timeMonthDec'), year: 2025 }),
+    }),
+  },
+])
 const organizationItems = [
   {
     logoClass: 'dark:invert',
@@ -501,6 +499,23 @@ const projectItems = [
   },
 ]
 
+// consecutive items of one organization render as a timeline group
+type GroupableItem = { isVisible?: boolean; organization: string }
+const isGroupContinued = (items: GroupableItem[], idx: number) =>
+  items[idx - 1]?.organization === items[idx]?.organization
+const hasGroupNext = (
+  items: GroupableItem[],
+  idx: number,
+  isExpanded: boolean,
+) => {
+  const next = items[idx + 1]
+  return (
+    next !== undefined &&
+    next.organization === items[idx]?.organization &&
+    (next.isVisible !== false || isExpanded)
+  )
+}
+
 // lifecycle
 onMounted(() => indicateLoadingDone())
 
@@ -533,9 +548,9 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: "Geschäftsführer {'@'}{maevsi}\u00A0· Cloud Engineer {'@'}{schwarzDigits}\u00A0· Ökosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Informatik"
+  descriptionShort: "Geschäftsführer {'@'}{maevsi}\u00A0· Cloud-Entwickler {'@'}{schwarzDigits}\u00A0· Ökosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Informatik"
   education: Ausbildung
-  educationGoal: Master der Software-Entwicklung
+  educationGoal: Master der Softwareentwicklung
   educationTime: "2021\u00A0– 2024"
   engagement: Ehrenamt
   experience: Berufserfahrung
@@ -571,13 +586,13 @@ de:
   projectsMore: "und {repoCount}\u00A0Beiträge…"
   roleBoardMember: Vorstandsmitglied
   roleBusinessPartnershipsRepresentative: Repräsentant für Geschäftspartnerschaften
-  roleCloudSoftwareEngineer: Cloud Software-Entwickler
+  roleCloudSoftwareEngineer: Cloud-Softwareentwickler
   roleEcosystemTeamMember: Mitglied des Ökosystem-Teams
   roleElectoralAssistant: Beisitzer
   roleElectoralSupervisor: Wahlvorsteher
   roleExecutiveDirectorAndHeadOfTechnology: Geschäftsführer und technischer Leiter
-  roleFederalVolunteerService: 'Freiwilligendienstler: Flüchlingshilfe'
-  roleFullStackSoftwareEngineer: Full-Stack Software-Entwickler
+  roleFederalVolunteerService: 'Freiwilligendienstler: Flüchtlingshilfe'
+  roleFullStackSoftwareEngineer: Full-Stack-Softwareentwickler
   rolePoliticalAdvocate: Interessenvertreter der politischen Jugend
   roleUniversityGroupSpokesperson: Sprecher der Universitätsgruppe
   studyFoundation: Studienstiftung des deutschen Volkes
@@ -592,7 +607,6 @@ de:
   timeMonthOct: Okt
   timeMonthSep: Sep
   timeSpan: "{from}\u00A0– {to}"
-  titleSubtitle: "{title}\u00A0· {subtitle}"
 en:
   about: '{aboutMarkSoftwareTemplate} somewhere between frontend, backend and devops.{br}{aboutMarkDjTemplate}, occasionally rapping double times.{br}{aboutAttraction}'
   aboutAttraction: Attracted to things he doesn't understand. Bored when videos play at speeds of less than 2x.
@@ -669,5 +683,4 @@ en:
   timeMonthOct: Oct
   timeMonthSep: Sep
   timeSpan: "{from}\u00A0– {to}"
-  titleSubtitle: "{title}\u00A0· {subtitle}"
 </i18n>
