@@ -533,7 +533,7 @@ de:
   brandStackOverflow: Stack Overflow
   brandYouTube: YouTube
   contactForm: Kontaktformular
-  descriptionShort: "Geschäftsführer {'@'}{maevsi}\u00A0· Cloud Engineer {'@'}{schwarzDigits}\u00A0· Ökosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Informatik"
+  descriptionShort: "Geschäftsführer {'@'}{maevsi}\u00A0· Cloud-Entwickler {'@'}{schwarzDigits}\u00A0· Ökosystem {'@'}{nuxt}\u00A0· M.Sc.\u00A0Informatik"
   education: Ausbildung
   educationGoal: Master der Software-Entwicklung
   educationTime: "2021\u00A0– 2024"
@@ -576,7 +576,7 @@ de:
   roleElectoralAssistant: Beisitzer
   roleElectoralSupervisor: Wahlvorsteher
   roleExecutiveDirectorAndHeadOfTechnology: Geschäftsführer und technischer Leiter
-  roleFederalVolunteerService: 'Freiwilligendienstler: Flüchlingshilfe'
+  roleFederalVolunteerService: 'Freiwilligendienstler: Flüchtlingshilfe'
   roleFullStackSoftwareEngineer: Full-Stack Software-Entwickler
   rolePoliticalAdvocate: Interessenvertreter der politischen Jugend
   roleUniversityGroupSpokesperson: Sprecher der Universitätsgruppe

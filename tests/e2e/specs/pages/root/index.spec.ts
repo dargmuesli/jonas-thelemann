@@ -22,7 +22,7 @@ vioTest.describe('internationalization', () => {
   const textEnglish =
     'Director @maevsi · Cloud Engineer @SchwarzDigits · Ecosystem @Nuxt · M.Sc. Computer Science'
   const textGerman =
-    'Geschäftsführer @maevsi · Cloud Engineer @SchwarzDigits · Ökosystem @Nuxt · M.Sc. Informatik'
+    'Geschäftsführer @maevsi · Cloud-Entwickler @SchwarzDigits · Ökosystem @Nuxt · M.Sc. Informatik'
 
   vioTest('displays English translations', async ({ defaultPage }) => {
     await defaultPage.goto('/')
