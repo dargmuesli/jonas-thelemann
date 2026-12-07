@@ -60,7 +60,7 @@ jobs:
   deploy:
     needs: build
     name: Deploy
-    uses: dargmuesli/github-actions/.github/workflows/deploy-cloudflare-pages.yml@7bc7159a377187e37206da0bd3d9192b608e35b6 # TODO: pin release of dargmuesli/github-actions#137
+    uses: dargmuesli/github-actions/.github/workflows/deploy-cloudflare-pages.yml@52a571d6b15627d5eaed8eb2307b4c3b9fc5c93e # 6.0.0-beta.9
     permissions:
       contents: read
       deployments: write
