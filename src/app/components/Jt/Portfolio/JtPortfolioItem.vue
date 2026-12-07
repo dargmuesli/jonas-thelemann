@@ -1,10 +1,17 @@
 <template>
   <!-- v-show, not v-if: collapsed items must be in the prerendered HTML, or their logos are never generated and 404. -->
   <li v-show="isVisible || isExpanded" class="flex gap-3">
+    <!-- Equal segments above and below center the icon; each reaches half the list gap (gap-3) to meet its neighbor's. -->
     <span class="flex w-8 shrink-0 flex-col items-center">
       <span
+        :class="[
+          '-mt-1.5 w-0.5 flex-1',
+          isGroupContinued && 'bg-gray-400 dark:bg-gray-500',
+        ]"
+      />
+      <span
         v-if="isGroupContinued"
-        class="dark:ring-background-dark mt-1.5 size-3 shrink-0 rounded-full bg-gray-400 ring-4 ring-white dark:bg-gray-500"
+        class="size-3 shrink-0 rounded-full bg-gray-400 dark:bg-gray-500"
       />
       <NuxtImg
         v-else-if="logoSrc"
@@ -15,15 +22,16 @@
       />
       <span
         v-else
-        class="mt-2.5 size-1.5 shrink-0 rounded-full bg-gray-500 dark:bg-gray-400"
+        class="size-1.5 shrink-0 rounded-full bg-gray-500 dark:bg-gray-400"
       />
-      <!-- Runs through the list gap (gap-3) down to the next item of the same group. -->
       <span
-        v-if="hasGroupNext"
-        class="-mb-3 w-0.5 flex-1 bg-gray-400 dark:bg-gray-500"
+        :class="[
+          '-mb-1.5 w-0.5 flex-1',
+          hasGroupNext && 'bg-gray-400 dark:bg-gray-500',
+        ]"
       />
     </span>
-    <span class="flex min-w-0 flex-col pb-0.5">
+    <span class="flex min-w-0 flex-col">
       <component
         :is="titleUrl ? 'a' : 'span'"
         class="text-text-dark dark:text-text-bright"

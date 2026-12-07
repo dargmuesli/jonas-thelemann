@@ -269,8 +269,17 @@ const socialLinks = [
     label: t('brandYouTube'),
   },
 ]
-const experienceItems = [
+// present positions stay visible and the closest past one shows faded above the expand button, the rest collapse
+const collapsePast = <T extends { isPresent?: boolean }>(items: T[]) => {
+  const firstPast = items.findIndex((item) => !item.isPresent)
+  return items.map((item, idx) => ({
+    ...item,
+    isVisible: firstPast === -1 || idx <= firstPast,
+  }))
+}
+const experienceItems = collapsePast([
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/schwarz-digits.svg',
     role: t('roleCloudSoftwareEngineer'),
     organization: t('organizationSchwarzDigits'),
@@ -281,6 +290,7 @@ const experienceItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/vibetype-icon.svg',
     role: t('roleExecutiveDirectorAndHeadOfTechnology'),
     organization: t('organizationMaevsi'),
@@ -291,6 +301,7 @@ const experienceItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/nuxt.svg',
     role: t('roleEcosystemTeamMember'),
     organization: t('organizationNuxt'),
@@ -311,7 +322,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/ninjaneers.png',
     role: t('roleFullStackSoftwareEngineer'),
     organization: t('organizationNinjaneers'),
@@ -322,7 +332,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/exist.png',
     role: t('foundingScholar'),
     organization: t('organizationExist'),
@@ -333,7 +342,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/hessen-ideen.png',
     role: t('foundingScholar'),
     organization: t('organizationHesseIdeas'),
@@ -344,7 +352,6 @@ const experienceItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/landkreis-kassel.svg',
     role: t('roleFederalVolunteerService'),
     organization: t('organizationKasselCounty'),
@@ -354,9 +361,10 @@ const experienceItems = [
       to: t('time', { month: t('timeMonthAug'), year: 2017 }),
     }),
   },
-]
-const engagementItems = [
+])
+const engagementItems = collapsePast([
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/flipdot.svg',
     organization: t('organizationFlipdot'),
     organizationUrl: 'https://flipdot.org/',
@@ -367,6 +375,7 @@ const engagementItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/common-grounds-forum.svg',
     organization: t('organizationCommonGroundsForum'),
     organizationUrl: 'https://common-grounds-forum.org/',
@@ -377,6 +386,7 @@ const engagementItems = [
     }),
   },
   {
+    isPresent: true,
     logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
@@ -387,7 +397,6 @@ const engagementItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/kassel-icon.svg',
     organization: t('organizationKasselCity'),
     organizationUrl: 'https://www.kassel.de/',
@@ -398,7 +407,6 @@ const engagementItems = [
     }),
   },
   {
-    isVisible: false,
     logoSrc: '/assets/static/logos/gi.png',
     organization: t('organizationGermanyInformaticsSociety'),
     organizationUrl: 'https://gi.de/',
@@ -408,7 +416,7 @@ const engagementItems = [
       to: t('time', { month: t('timeMonthDec'), year: 2025 }),
     }),
   },
-]
+])
 const organizationItems = [
   {
     logoClass: 'dark:invert',
