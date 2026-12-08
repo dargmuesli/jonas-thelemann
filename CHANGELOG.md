@@ -1,3 +1,9 @@
+## [7.4.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.1...7.4.2) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([2c32993](https://github.com/dargmuesli/jonas-thelemann/commit/2c3299370d1c0342437a315dd9ef94f85e9dd5c1))
+
 ## [7.4.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.0...7.4.1) (2026-12-08)
 
 ### Bug Fixes
