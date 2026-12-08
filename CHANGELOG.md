@@ -1,3 +1,9 @@
+## [7.4.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.0...7.4.1) (2026-12-08)
+
+### Bug Fixes
+
+* **portfolio:** hide collapsed items before hydration ([#666](https://github.com/dargmuesli/jonas-thelemann/issues/666)) ([85c482f](https://github.com/dargmuesli/jonas-thelemann/commit/85c482f14f43a5c2007fef8ef6944dae0c90ed45))
+
 ## [7.4.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.3.1...7.4.0) (2026-12-07)
 
 ### Features
