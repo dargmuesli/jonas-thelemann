@@ -1,3 +1,9 @@
+## [7.4.3](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.2...7.4.3) (2026-12-08)
+
+### Bug Fixes
+
+* **docker:** drop the package managers from the production image ([#670](https://github.com/dargmuesli/jonas-thelemann/issues/670)) ([28e8652](https://github.com/dargmuesli/jonas-thelemann/commit/28e8652679faf1b6ac97876f0131af6021aa7fb0))
+
 ## [7.4.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.1...7.4.2) (2026-12-08)
 
 ### Bug Fixes
