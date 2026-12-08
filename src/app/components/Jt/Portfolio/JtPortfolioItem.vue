@@ -1,6 +1,6 @@
 <template>
-  <!-- v-show, not v-if: collapsed items must be in the prerendered HTML, or their logos are never generated and 404. -->
-  <li v-show="isVisible || isExpanded" class="flex gap-3">
+  <!-- Not v-if: collapsed items must be in the prerendered HTML, or their logos are never generated and 404. Not v-show: the CSP blocks its inline style until hydration, so all items would show and then collapse. -->
+  <li :class="['gap-3', isVisible || isExpanded ? 'flex' : 'hidden']">
     <!-- Equal segments above and below center the icon; each reaches half the list gap (gap-3) to meet its neighbor's. -->
     <span class="flex w-8 shrink-0 flex-col items-center">
       <span
