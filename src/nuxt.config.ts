@@ -1,7 +1,7 @@
-import { VIO_NUXT_BASE_CONFIG } from '@dargmuesli/nuxt-vio/node/static'
+import { VIO_NUXT_BASE_CONFIG } from '@dargmuesli/nuxt-vio/node/static/index.ts'
 import { defu } from 'defu'
 
-import { PRODUCTION_HOST, SITE_NAME } from './shared/utils/constants'
+import { PRODUCTION_HOST, SITE_NAME } from './shared/utils/constants.ts'
 
 export default defineNuxtConfig(
   defu(
