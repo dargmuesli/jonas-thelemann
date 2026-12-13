@@ -1,5 +1,8 @@
+import { IS_IN_FRONTEND_DEVELOPMENT } from '@dargmuesli/nuxt-vio/shared/utils/constants'
 import { getRootHost } from '@dargmuesli/nuxt-vio/shared/utils/networking'
 import { defu } from 'defu'
+
+import { PRODUCTION_HOST } from '../../shared/utils/constants'
 
 export const GET_CSP = ({ siteUrl }: { siteUrl: URL }) => {
   const domainTldPort =
