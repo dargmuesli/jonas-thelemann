@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # the image whose skew protection storage seeds this build
-ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/jonas-thelemann:latest@sha256:c568b01a67f4530455f66e900c6610696b56e482882c73e0d2d389ad3fc6c2ec
+ARG SKEW_PROTECTION_SOURCE_IMAGE=ghcr.io/dargmuesli/jonas-thelemann:latest
 
 FROM ${SKEW_PROTECTION_SOURCE_IMAGE} AS skew-protection-source
 
