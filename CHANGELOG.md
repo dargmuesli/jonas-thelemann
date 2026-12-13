@@ -1,3 +1,9 @@
+## [7.5.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.3...7.5.0) (2026-12-13)
+
+### Features
+
+* **deps:** upgrade vio to v24 ([#672](https://github.com/dargmuesli/jonas-thelemann/issues/672)) ([2bddab5](https://github.com/dargmuesli/jonas-thelemann/commit/2bddab5a40575b1b7487743469e5c159fd564171))
+
 ## [7.4.3](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.2...7.4.3) (2026-12-08)
 
 ### Bug Fixes
