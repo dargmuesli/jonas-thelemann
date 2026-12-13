@@ -1,3 +1,9 @@
+## [7.5.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.0...7.5.1) (2026-12-13)
+
+### Bug Fixes
+
+* **docker:** seed skew protection from the latest image ([#673](https://github.com/dargmuesli/jonas-thelemann/issues/673)) ([d3e4a8f](https://github.com/dargmuesli/jonas-thelemann/commit/d3e4a8fcc86f84c037b758bd402461c3a5c6ac32))
+
 ## [7.5.0](https://github.com/dargmuesli/jonas-thelemann/compare/7.4.3...7.5.0) (2026-12-13)
 
 ### Features
