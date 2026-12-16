@@ -1,3 +1,9 @@
+## [7.5.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.1...7.5.2) (2026-12-16)
+
+### Bug Fixes
+
+* **docker:** resolve dockerfile lint findings ([#674](https://github.com/dargmuesli/jonas-thelemann/issues/674)) ([233c0b1](https://github.com/dargmuesli/jonas-thelemann/commit/233c0b1cef4dffb43f4591a6d826f64c91e4bfe8))
+
 ## [7.5.1](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.0...7.5.1) (2026-12-13)
 
 ### Bug Fixes
