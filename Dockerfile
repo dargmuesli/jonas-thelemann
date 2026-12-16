@@ -15,9 +15,11 @@ ENV CI=true
 
 WORKDIR /srv/app/
 
+# renovate: datasource=repology depName=alpine_edge/mkcert
+ARG MKCERT_VERSION="1.4.4-r31"
 RUN --mount=type=cache,id=apk-cache,target=/var/cache/apk \
     apk add --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \
-      mkcert \
+      mkcert="${MKCERT_VERSION}" \
     && npm i -g pnpm
 
 
@@ -39,6 +41,7 @@ VOLUME /srv/.pnpm-store
 VOLUME /srv/app
 VOLUME /srv/app/node_modules
 
+# hadolint ignore=DL3066
 USER node
 
 ENTRYPOINT ["/srv/app/docker-entrypoint.sh"]
@@ -142,8 +145,11 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 
 WORKDIR /srv/app/
 
+# renovate: datasource=deb distro=ubuntu depName=mkcert suite=resolute
+ENV MKCERT_VERSION="1.4.4-1ubuntu2"
 RUN npm i -g pnpm \
-  && apt update && apt install mkcert
+  && apt-get update && apt-get install --no-install-recommends -y mkcert="${MKCERT_VERSION}" \
+  && rm -rf /var/lib/apt/lists/*
 
 
 ########################
@@ -270,6 +276,7 @@ RUN --mount=type=cache,id=apk-cache,target=/var/cache/apk \
     && npm rm -g pnpm \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
+# hadolint ignore=DL3066
 USER node
 
 # The server ran from `src` through `pnpm --dir src` before, so it keeps that working directory.
@@ -277,7 +284,7 @@ WORKDIR /srv/app/src
 
 ENTRYPOINT ["/srv/app/docker-entrypoint.sh"]
 CMD ["node", "node/server/node.mjs"]
-HEALTHCHECK --interval=10s CMD wget -O /dev/null http://localhost:3000/api/healthcheck || exit 1
+HEALTHCHECK --interval=10s CMD ["wget", "-O", "/dev/null", "http://localhost:3000/api/healthcheck"]
 EXPOSE 3000
 LABEL org.opencontainers.image.source="https://github.com/dargmuesli/jonas-thelemann"
 LABEL org.opencontainers.image.description="Jonas Thelemann's website."
