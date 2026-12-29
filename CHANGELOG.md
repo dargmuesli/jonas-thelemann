@@ -1,3 +1,9 @@
+## [7.5.6](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.5...7.5.6) (2026-12-29)
+
+### Bug Fixes
+
+* **sentry:** report errors of the static website ([#677](https://github.com/dargmuesli/jonas-thelemann/issues/677)) ([69982cc](https://github.com/dargmuesli/jonas-thelemann/commit/69982cca5652f368dff7e9bbe11c767db1542146))
+
 ## [7.5.5](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.4...7.5.5) (2026-12-29)
 
 ### Bug Fixes
