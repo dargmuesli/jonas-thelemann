@@ -1,3 +1,9 @@
+## [7.5.4](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.3...7.5.4) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** move script sources to script-src ([#676](https://github.com/dargmuesli/jonas-thelemann/issues/676)) ([d6c0a0a](https://github.com/dargmuesli/jonas-thelemann/commit/d6c0a0aef5bcb3a33b137c96eef38eb7e36ec401))
+
 ## [7.5.3](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.2...7.5.3) (2026-12-29)
 
 ### Bug Fixes
