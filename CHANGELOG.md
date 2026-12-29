@@ -1,3 +1,9 @@
+## [7.5.3](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.2...7.5.3) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** bump node-forge from 1.4.6 to 1.5.0 ([#675](https://github.com/dargmuesli/jonas-thelemann/issues/675)) ([b643ecb](https://github.com/dargmuesli/jonas-thelemann/commit/b643ecbda6019974104a115184600047b3ce1301))
+
 ## [7.5.2](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.1...7.5.2) (2026-12-16)
 
 ### Bug Fixes
