@@ -1,3 +1,9 @@
+## [7.5.5](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.4...7.5.5) (2026-12-29)
+
+### Bug Fixes
+
+* **privacy-policy:** name the services in use ([#678](https://github.com/dargmuesli/jonas-thelemann/issues/678)) ([6acf70a](https://github.com/dargmuesli/jonas-thelemann/commit/6acf70acfde244457ea0c0297409e6737efcbd0f))
+
 ## [7.5.4](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.3...7.5.4) (2026-12-29)
 
 ### Bug Fixes
