@@ -1,3 +1,9 @@
+## [7.5.7](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.6...7.5.7) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** update vio to parse email transport ([#679](https://github.com/dargmuesli/jonas-thelemann/issues/679)) ([fc65f62](https://github.com/dargmuesli/jonas-thelemann/commit/fc65f62912bd4a672cc6ddc600fcc69b75b408a5))
+
 ## [7.5.6](https://github.com/dargmuesli/jonas-thelemann/compare/7.5.5...7.5.6) (2026-12-29)
 
 ### Bug Fixes
