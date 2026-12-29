@@ -25,7 +25,7 @@ export const GET_CSP = ({ siteUrl }: { siteUrl: URL }) => {
     },
     {
       // Nuxt (static)
-      'script-src-elem': ["'self'"],
+      'script-src': ["'self'"],
     },
   )
 }
