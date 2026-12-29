@@ -44,6 +44,7 @@ jobs:
       BUILD_ARGUMENTS: |
         PORT=443
         NUXT_PUBLIC_I18N_BASE_URL=https://jonas-thelemann.de
+        NUXT_PUBLIC_SENTRY_ENVIRONMENT=${{ github.ref_name == 'main' && 'production' || 'preview' }}
       BUILD_TARGET_RELEASE: build-static
       LINT: true
       TAG: ${{ needs.release_semantic_dry.outputs.new_release_version }}
